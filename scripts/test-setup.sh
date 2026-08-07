@@ -15,10 +15,10 @@ echo "Project: $ROOT"
 echo
 
 # --- Local file checks ---
-if [[ -f .cursor/mcp.json ]]; then
-  pass ".cursor/mcp.json exists"
+if [[ -f .vscode/mcp.json ]]; then
+  pass ".vscode/mcp.json exists"
 else
-  fail ".cursor/mcp.json missing"
+  fail ".vscode/mcp.json missing"
 fi
 
 if [[ -f strategy.config.json ]]; then
@@ -27,26 +27,26 @@ else
   fail "strategy.config.json missing"
 fi
 
-if [[ -f .cursor/skills/robinhood-trading/SKILL.md ]]; then
+if [[ -f .github/skills/robinhood-trading/SKILL.md ]]; then
   pass "robinhood-trading skill exists"
 else
   fail "robinhood-trading skill missing"
 fi
 
-if [[ -f .cursor/skills/robinhood-momentum-strategy/SKILL.md ]]; then
+if [[ -f .github/skills/robinhood-momentum-strategy/SKILL.md ]]; then
   pass "robinhood-momentum-strategy skill exists"
 else
   fail "robinhood-momentum-strategy skill missing"
 fi
 
-if [[ -f .cursor/rules/robinhood-agent.mdc ]]; then
-  pass "robinhood-agent rules exist"
+if [[ -f .github/copilot-instructions.md ]]; then
+  pass "Copilot instructions exist"
 else
   fail "robinhood-agent rules missing"
 fi
 
 # --- JSON validation ---
-if jq empty .cursor/mcp.json 2>/dev/null; then
+if jq empty .vscode/mcp.json 2>/dev/null; then
   pass "mcp.json is valid JSON"
 else
   fail "mcp.json is invalid JSON"
@@ -59,7 +59,7 @@ else
 fi
 
 # --- MCP config ---
-MCP_URL="$(jq -r '.mcpServers["robinhood-trading"].url // empty' .cursor/mcp.json)"
+MCP_URL="$(jq -r '.servers["robinhood-trading"].url // empty' .vscode/mcp.json)"
 if [[ "$MCP_URL" == "https://agent.robinhood.com/mcp/trading" ]]; then
   pass "Robinhood MCP URL is correct"
 else
@@ -138,10 +138,10 @@ fi
 echo
 echo "Local setup looks good."
 echo
-echo "Next steps (require Cursor, not terminal):"
-echo "  1. Open this folder in Cursor"
-echo "  2. Settings → Tools & MCPs → Connect robinhood-trading"
+echo "Next steps (require VS Code, not terminal):"
+echo "  1. Open this folder in VS Code"
+echo "  2. Run MCP: List Servers and start robinhood-trading"
 echo "  3. Complete Robinhood OAuth + Agentic account on desktop"
 echo "  4. In Agent chat, run the analysis-only prompt from README.md"
 echo
-echo "Terminal cannot place trades — Robinhood MCP auth lives in Cursor."
+echo "Terminal cannot place trades — Robinhood MCP auth lives in VS Code."

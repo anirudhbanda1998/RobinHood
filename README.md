@@ -1,6 +1,6 @@
 # Robinhood Agent
 
-A Cursor agent setup for [Robinhood Agentic Trading](https://robinhood.com/us/en/support/articles/agentic-trading-overview/) — connect an AI agent to a dedicated Robinhood brokerage account via the official Trading MCP.
+A VS Code Copilot agent setup for [Robinhood Agentic Trading](https://robinhood.com/us/en/support/articles/agentic-trading-overview/) — connect an AI agent to a dedicated Robinhood brokerage account via the official Trading MCP.
 
 ## New here? Start in 3 phases
 
@@ -34,26 +34,26 @@ Edit `strategy.config.json` to change how much capital the agent should consider
 ## Prerequisites
 
 1. A Robinhood account in good standing (primary individual investing account)
-2. [Cursor](https://cursor.com) with MCP support (v0.48+ for Streamable HTTP)
+2. [Visual Studio Code](https://code.visualstudio.com/) with GitHub Copilot Agent mode and MCP support
 3. Desktop browser for Agentic account onboarding (mobile auth requires copying the URL to desktop)
 
 ## Setup
 
 ### 1. Connect Robinhood Trading MCP
 
-This project includes `.cursor/mcp.json` preconfigured with the official endpoint:
+This project includes `.vscode/mcp.json` preconfigured with the official endpoint:
 
 ```
 https://agent.robinhood.com/mcp/trading
 ```
 
-**In Cursor:**
+**In VS Code:**
 
-1. Open **Settings → Cursor Settings → Tools & MCPs**
-2. Find **robinhood-trading** (from this project's `.cursor/mcp.json`)
-3. Click **Connect** and complete OAuth authentication with Robinhood
+1. Open the **MCP: List Servers** command from the Command Palette
+2. Find **robinhood-trading** (from this project's `.vscode/mcp.json`)
+3. Start the server and complete OAuth authentication with Robinhood
 
-Alternatively, add the URL manually via **Tools & MCPs → Connect** if the project config doesn't appear.
+Alternatively, use the MCP server configuration UI if the project config does not appear.
 
 ### 2. Open your Agentic account
 
@@ -63,7 +63,7 @@ During MCP authentication, Robinhood prompts you to open an **Agentic account** 
 
 ### 3. Start the agent (copy-paste these)
 
-Open this folder in Cursor and start an Agent chat.
+Open this folder in VS Code with GitHub Copilot enabled and start an Agent chat.
 
 **Phase 2 — analysis only (start here):**
 
@@ -98,12 +98,12 @@ I approve buying [TICKER] at the proposed size. Simulate first, then place the o
 
 - **You are responsible for all trades** your agent places.
 - Orders execute only in your **Agentic account**, not your primary Robinhood account.
-- The included skill (`.cursor/skills/robinhood-trading/`) instructs the agent to simulate orders and ask for confirmation before placing real trades.
+- The included skill (`.github/skills/robinhood-trading/`) instructs the agent to simulate orders and ask for confirmation before placing real trades.
 - Agentic trading carries significant risk. Review [Robinhood's disclosures](https://robinhood.com/us/en/support/articles/agentic-trading-overview/) before use.
 
 ## Daily advisor (saved prompts + email)
 
-Skill: `.cursor/skills/robinhood-daily-advisor/`
+Skill: `.github/skills/robinhood-daily-advisor/`
 
 ### Chat triggers (type these)
 
@@ -131,21 +131,22 @@ Skill: `.cursor/skills/robinhood-daily-advisor/`
 
 ### Schedule (automation)
 
-Cursor cannot silently email you without either (a) an Automation / chat at that time, or (b) a remider you open. Recommended:
+VS Code does not silently open an Agent chat on a schedule by itself. Recommended:
 
-- **Weekdays 8:30 AM:** open Agent chat → type `start daily advisor`
-- Optionally create a **Cursor Automation** on a weekday schedule whose prompt names the `robinhood-daily-advisor` skill and says “run Morning brief + email if configured, analysis only”
+- **Weekdays 8:30 AM:** open an Agent chat → type `start daily advisor`
+- Optionally use an external scheduler or VS Code automation workflow to invoke the `robinhood-daily-advisor` skill with “run Morning brief + email if configured, analysis only”
 
 ## Project structure
 
 ```
-.cursor/
+.vscode/
   mcp.json                              # Robinhood Trading MCP config
-  rules/robinhood-agent.mdc             # Always-on safety defaults
+.github/
+  copilot-instructions.md               # Always-on safety defaults
   skills/
     robinhood-trading/SKILL.md          # MCP tools & order workflows
     robinhood-momentum-strategy/SKILL.md # Earnings + sentiment strategy
-    robinhood-daily-advisor/SKILL.md  # Daily/weekly prompts + email
+    robinhood-daily-advisor/SKILL.md    # Daily/weekly prompts + email
 strategy.config.json                    # Risk limits
 advisor.config.json                     # Email + watchlist + schedule hints
 briefs/                                 # Saved daily/weekly reports
@@ -157,9 +158,9 @@ README.md
 
 | Issue | Fix |
 |-------|-----|
-| MCP not connecting | Disconnect and reconnect in Tools & MCPs |
+| MCP not connecting | Restart the server from **MCP: List Servers** and re-authenticate |
 | No Agentic account prompt | Use desktop; ensure primary account is in good standing |
-| Tools missing | Account/jurisdiction may limit available tools; re-authenticate |
+| Tools missing | Account/jurisdiction may limit available tools; rediscover or re-authenticate |
 | Agent places trades without asking | Reinstruct: "Always simulate and confirm before placing orders" |
 
 ## Official resources
