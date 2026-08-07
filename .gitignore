@@ -3,3 +3,7 @@
 *.pem
 *.key
 .DS_Store
+
+# Generated daily/weekly advisor briefs (may include account notes)
+briefs/*.md
+!briefs/.gitkeep
