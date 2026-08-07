@@ -1,0 +1,21 @@
+{
+  "email": {
+    "enabled": true,
+    "to": "bandaanirudh7@gmail.com",
+    "from_name": "Robinhood Daily Advisor",
+    "subject_prefix": "[RH Advisor]"
+  },
+  "schedule_local": {
+    "timezone_hint": "America/Chicago",
+    "morning_brief": "Weekdays ~8:30 AM (before market open)",
+    "weekly_plan": "Sunday evening or Monday morning",
+    "fill_check": "Weekdays ~10:00 AM ET after open"
+  },
+  "agentic_account_last4": "3504",
+  "watchlist": ["QQQ", "HOOD", "AMD"],
+  "modes": {
+    "default": "analysis_only",
+    "place_orders_require_phrase": "approve"
+  },
+  "email_method": "mac_mail"
+}

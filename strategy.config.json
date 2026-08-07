@@ -1,0 +1,39 @@
+{
+  "profile": "medium-high-risk",
+  "description": "Momentum + earnings + sentiment strategy. Edit values to match your comfort level.",
+
+  "capital": {
+    "max_portfolio_in_agentic_account_usd": 5000,
+    "max_single_position_pct": 15,
+    "max_open_positions": 5,
+    "min_cash_reserve_pct": 20
+  },
+
+  "risk": {
+    "target_stop_loss_pct": 8,
+    "target_take_profit_pct": 20,
+    "max_daily_trades": 3,
+    "avoid_earnings_day_entries": true,
+    "prefer_post_earnings_drift": true
+  },
+
+  "screening": {
+    "min_market_cap_usd": 1000000000,
+    "min_avg_volume": 500000,
+    "lookback_days": 30,
+    "min_score_to_propose_trade": 7
+  },
+
+  "analysis_weights": {
+    "earnings_trend": 0.3,
+    "technical_momentum": 0.25,
+    "fundamentals": 0.2,
+    "news_sentiment": 0.25
+  },
+
+  "automation": {
+    "require_user_approval_before_every_trade": true,
+    "simulate_all_orders_first": true,
+    "analysis_only_until_user_says_go_live": true
+  }
+}
